@@ -1,0 +1,224 @@
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: flex;
+    gap: 30px;
+}
+
+.main-content {
+    position: relative;
+    display: block;
+    width: 100%;
+    flex-wrap: wrap;
+    /*子元素X轴两端对齐*/
+    justify-content: space-between;
+    /*子元素Y轴上下居中对齐*/
+    align-items: center;
+    height: 100%;
+
+}
+
+.article-list {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 0px;
+    margin-bottom: 20px;
+}
+
+.article-title {
+    color: #ff60c3;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.article-meta {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.article-excerpt {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sidebar {
+            width: 300px;
+        }
+
+.rankings {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+.rankings-title {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+.rank-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+.rank-number {
+            width: 20px;
+            color: #fff;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+.rank-title {
+            color: #fff;
+            font-size: 14px;
+            text-decoration: none;
+        }
+.rank-title:hover {
+            color: #0088cc;
+        }
+.images-section{
+    position: relative;
+    /*top: 20px;*/
+    /*display: block;*/
+    width: 100%;
+    height: 100%;
+     /*flex布局 子元素排列方式*/
+    /*display: flex;*/
+        /*子元素换行显示*/
+    flex-wrap: wrap;
+        /*子元素X轴两端对齐*/
+    justify-content: space-between;
+        /*子元素Y轴上下居中对齐*/
+    align-items: center;
+}
+
+ .image-wrap{
+     position: relative;
+     width: 152px;
+     /* height: 152px; */
+     margin-left: 37px;
+ }
+ .image-title{
+     color: #ff60c3;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: block;
+     text-align: center;
+ }
+ .image-box{
+     width: 180px;
+     height: 180px;
+ }
+
+ .image-wrap>img{
+     position: relative;
+     margin: auto;
+     width: 100%;
+     height: 152px;
+     border-radius: 5px;
+     justify-content: space-between;
+     align-items: center;
+ }
+.image-wrap>img:hover{
+     /*鼠标悬停,阴影效果*/
+     /*transform: scale(2);*/
+     /*阴影wgbb*/
+     box-shadow: 2px 15px 15px black;
+    /*变为小手*/
+     cursor: pointer;
+}
+travel{
+    position: relative;
+    top: 20px;
+    /*display: block;*/
+    width: 100%;
+    height: 100%;
+     /*flex布局 子元素排列方式*/
+    display: flex;
+        /*子元素换行显示*/
+    flex-wrap: wrap;
+        /*子元素X轴两端对齐*/
+    /*justify-content: space-between;*/
+        /*子元素Y轴上下居中对齐*/
+    align-items: center;
+}
+.travel-wrap{
+    position: relative;
+    width: 330px;
+    height: 258px;
+    margin-left: 37px;
+}
+.travel-title {
+    color: #ff60c3;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: block;
+    justify-content: space-between;
+}
+travel-wrap>a{
+    text-align: center;
+    font-size: 18px;
+}
+.travel-wrap>img{
+    position: relative;
+     margin: auto;
+     width: 100%;
+     height: 300px;
+     border-radius: 5px;
+     justify-content: space-between;
+     align-items: center;
+}
+.video{
+    position: relative;
+    top: 20px;
+    /*display: block;*/
+    width: 100%;
+    height: 100%;
+     /*flex布局 子元素排列方式*/
+    display: flex;
+        /*子元素换行显示*/
+    flex-wrap: wrap;
+        /*子元素X轴两端对齐*/
+    /*justify-content: space-between;*/
+        /*子元素Y轴上下居中对齐*/
+    align-items: center;
+}
+.video-wrap{
+    width: 330px;
+    height: 258px;
+    margin-left: 37px;
+    position: relative;
+    /*margin-top: 15px;*/
+}
+.video-title {
+    color: #ff60c3;
+    text-decoration: none;
+    display: flex;
+}
+.video-wrap>video{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    margin: auto;
+    border-radius: 5px;
+    justify-content: space-between;
+    align-items: center;
+    /*top: 18px;*/
+}
+.video-wrap>a{
+    text-align: center;
+    font-size: 18px;
+    /*margin-top: 128px;*/
+}

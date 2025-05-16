@@ -1,0 +1,251 @@
+{% load static %}
+<!doctype html>
+
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+<!--     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>-->
+    <link rel="stylesheet" href="{% static 'css/css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Reset.css' %}">
+    <link rel="stylesheet" href="{%static 'css/indexs.css'%}">
+    <link rel="icon" href="../media/log/favicon.ico">
+    <label onclick="time" class=""></label>
+    <script src="{% static 'js/index.js' %}"></script>
+    <title>{{ title }}</title>
+</head>
+<body>
+<div class="banner">
+    <div class="logo">
+        <div class="logo-icon">ZXT</div>
+        <div class="logo-text">朱朱博客</div>
+    </div>
+    <nav class="nav">
+        <a href="/home" class="nav-item">首页</a>
+        <a href="#" class="nav-item">简介</a>
+        <a href="/culture" class="nav-item">企业文化</a>
+        <a href="#" class="nav-item">新闻</a>
+        <a href="/travel_image" class="nav-item">旅养</a>
+        <a href="#" class="nav-item">产品介绍</a>
+        <a href="/upload_image" class="nav-item">图片</a>
+    </nav>
+    <div class="search-bar">
+        <input type="text" id="search" class="search-input" placeholder="搜索">
+    </div>
+    <div class="login" style="color:white;margin-left:20px">
+        {% if username %}
+            <span>欢迎：<a href="/user_center">{{ username }}</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span><a style="text-decoration: none;color:inherit;" href="/logout">退出</a></span>
+        {% else %}
+            <span><a style="text-decoration: none;color:inherit;margin-left: 86px;" href="/login">登录</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span><a style="text-decoration: none;color:inherit;" href="/register">注册</a></span>
+        {% endif%}
+    </div>
+</div>
+<!--主体内容-->
+    <div id="home">
+        <div class="xk-video">
+        <!--视频标签-->
+        <video src="{% static 'video/千岛湖.mp4'%}" controls autoplay muted loop></video>
+    </div>
+        <div class="home-wrap">
+        <h2>To be the pioneer of free travel and medical care in          China, so that everyone in the world can enjoy their old age!</h2>
+        <h1>做中国免费旅养医养先行者,让天下所有人都能乐晚年!</h1>
+         <div class="roll-box">
+        <span></span>
+    </div>
+    </div>
+        <div id="author">
+            <div class="author-wrap center-box">
+                <div class="introduce">
+                    <h2>个人简介</h2>
+                    <p>德系企业集团联合创始人</p>
+                    <p>德冠中香田九江市场负责人</p>
+                    <p>德冠中香田精选生活管德安店负责人</p>
+                    <p>不一定很漂亮,但一定发快乐抬头有勇气,低头有底气.</p>
+                </div>
+                <img src="{%static 'media/头像1.jpg'%}" alt="">
+                <div class="card-box">
+                    <img src="{%static 'media/fx01.png'%}" alt="二维码" inlist="添加好友">
+                    <p>联系作者</p>
+                </div>
+            </div>
+        </div>
+    <div class="Culture">
+        <div class="Culture-wrap center-box">
+            <div class="Culture-wrap-box">
+                <h1>德行天下 立德十项</h1>
+                <br>
+                <ul>
+                    <li>仁: 仁爱,爱所有人 切勿妒忌偏见;</li>
+                    <li>义: 忠诚,忠于使命 切勿三心二意;</li>
+                    <li>礼: 规矩,遵规守矩 切勿侥幸取巧;</li>
+                    <li>智: 容智,勤于学习 切勿懒惰不前;</li>
+                    <li>信: 诚信,诚信守时 切勿信口开河;</li>
+                    <li>温: 温和,待人和气 切勿盛势凌人;</li>
+                    <li>良: 善良,发心至善 切勿损人利己;</li>
+                    <li>恭: 敬畏,敬仰行业 切勿妄自菲薄;</li>
+                    <li>俭: 勤俭,多做一点 切勿铺张浪费;</li>
+                    <li>让: 谦卑,低调做人 切勿骄傲自负;</li>
+            </ul>
+            </div>
+            <div class="Culture-wrap-box1">
+                <h3>德系企业集团孝敬父母二十一问</h3>
+                <ul>
+                    <li>你有没有每年至少一次带父母去旅游?</li>
+                    <li>重要节日,你有没有陪伴在父母身边?</li>
+                    <li>重大决定,你有没有征求父母的意见?</li>
+                    <li>你有没有学习一些养生之道并教会父母?</li>
+                    <li>你有没有经常和父母一起散步,聊天,锻炼身体?</li>
+                    <li>你有没有亲手为父母做一两道他(她)们喜欢吃的菜?</li>
+                    <li>你有没有和父母经常谈心,聊自己的工作和新结识的朋友?</li>
+                    <li>你有没有经常给父母拍照,尤其是和对象和有宝宝的时候?</li>
+                    <li>你有没有对父母指手画脚,顶撞父母,给父母脸色看?</li>
+                    <li>你有没有每年带父母去体检,有没有给父母购买合适的保险?</li>
+                    <li>你有没有反对父母的业余爱好,不尊重父母的选择和决定?</li>
+                    <li>你有没有帮助父母,完成他(她)们年青时未完成的心愿?</li>
+                    <li>你有没有常回家看看?如果没有,一周至少给父母打两次电话吧.</li>
+                    <li>你有没有认真回复父母的消息会不会因为父母哆嗦而表现出烦恼</li>
+                    <li>父母生病时,你有没有放下工作,像小时候他们照料你一样悉心照料他们?</li>
+                    <li>你有没有帮父母洗脚,捶背,梳头,剪指甲,回味曾经为我们所做的事情?</li>
+                    <li>你有没有记得父母的生日,送上生日礼物,并对他们亲口说:我爱你,我想你?</li>
+                    <li>你有没有带父母一起看电影,唱卡拉OK,并且带他们体验一次新时代的高科技?</li>
+                    <li>你有没有聆听父母往昔的故事,'用相机记录父母今日的笑容给自己留点温馨的回忆.</li>
+                    <li>老人最不愿看到家庭不和睦,夫妻可难免磕磕碰碰纵使吵架,你有没有避开父母?</li>
+                    <li>你有没有解决父母最基本衣食住行的问题,帮父母留足零花钱,让他们生活的舒服体面.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="travel">
+        <div class="travel-wrap center-box">
+            <div class="travel-box">
+                <div class="travel-left">
+                <h2>Travel and medical care</h2>
+                <p>旅养医养</p>
+                </div>
+                <a href="/upload_image" onclick="history.back()" class="travel-btn">分享更多&gt</a>
+            </div>
+        </div>
+    </div>
+        <div class="travel-list">
+            {%for image in image%}
+            <div class="travel-boc center-box">
+                <a href="/image_list/{{image.id}}" class="image-title">
+                    <img src="{{image.image.url}}" alt="{{image.title}}">
+                </a>
+            </div>
+            {%endfor%}
+        </div>
+        <div id="place">
+            <ul class="place-wrap">
+                <li>
+                   <div class="place-box">
+                       <h4>网上商城</h4>
+                       <p>Online shop</p>
+                   </div>
+                </li>
+                <li>
+                    <div class="place-box">
+                       <h4>精选生活馆</h4>
+                       <p>Selected Lifestyle Pavilion</p>
+                   </div>
+                </li>
+                <li>
+                    <div class="place-box">
+                       <h4>旅养医养</h4>
+                       <p>Travel and medical care</p>
+                   </div>
+                </li>
+                <li>
+                    <div class="place-box">
+                       <h4>人生归属</h4>
+                       <p>Belonging in life</p>
+                   </div>
+                </li>
+            </ul>
+        </div>
+        <div id="Journal">
+            <div class="Journal-wrap">
+                <h2 class="Journal-tit">Journal-旅行</h2>
+
+                <ul class="Journal-list">
+                    {%for image in image%}
+                    <li>
+                        <div class="pic">
+                           <img src="{{image.image.url}}" alt="{{image.title}}">
+                        </div>
+                        <div class="Journal-box">
+                            <p class="tit1">感想</p>
+                            <h2>努力成为一个幸福的人</h2>
+                            <p>朱朱:</p>
+                            <p class="tit2">
+                                时间:<span class="time"></span>
+                            </p>
+                        </div>
+                    </li>
+                    {%endfor%}
+                </ul>
+                <button class="Journal-btn">查看全部&gt</button>
+            </div>
+        </div>
+        <div id="footer">
+                <div class="footer-wrap">
+                    <p>留言</p>
+                    <form action="" class="message-box">
+                        <div class="input-box">
+                            <input type="text" placeholder="昵称/微信">
+                            <input type="email" placeholder="请输入您的邮箱">
+                            <input type="text" placeholder="网址/http://">
+                        </div>
+                        <textarea name="" id="textarea" placeholder="帅哥/美女请留下您的联系方式,我好及时回复您!"></textarea>
+                        <button type="submit" class="sub">提交&gt</button>
+                    </form>
+                </div>
+        </div>
+        <div class="all">
+            <a href="https://beian.miit.gov.cn" target="_blank" class="all-wrap">赣ICP备2024046162号-1</a>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+        let btn=document.querySelector('.Journal-btn');
+        btn.onclick=function () {
+            location.href='/travel_image'
+        }
+        // let btn=document.querySelector('.sub');
+        // btn.onclick=function (){
+        //     location.href='/index'
+        // }
+        // 日期对象
+        let time=document.querySelectorAll('.time');
+
+       // 更新时间的函数
+        function NewTime() {
+              let data=new Date();
+                // 获取年份
+              let YY=data.getFullYear();
+               // 获取月份
+              let MM=data.getMonth()+1;
+                // 获取日期
+              let DD=data.getDate();
+              // 获取时间
+              let TT=data.toLocaleTimeString();
+              // 秒
+              let SS=data.getSeconds();
+              // 插入节点
+            time.innerHTML=`${YY}-${MM}-${DD} 评论:`
+            for (let i=0;i<time.length;i++){
+              time[i].innerHTML=`${YY}-${MM}-${DD}-${TT} 评论:`;
+            }
+              console.log(time);
+        }
+        setInterval(NewTime,1000)
+         // let btn=document.querySelector('.sub');
+         //    btn.onclick=function () {
+         //        location.href='./detail.html';
+         // }
+    </script>

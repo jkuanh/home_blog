@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/upload_image.css'%}">
+    <link rel="stylesheet" href="{% static 'css/Reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/indexs.css' %}">
+    <link rel="icon" href="../media/log/favicon.ico">
+        <title>{{ title }}</title>
+</head>
+<body>
+<!--导航条-->
+<div class="banner">
+    <div class="logo">
+        <div class="logo-icon">ZBK</div>
+        <div class="logo-text">朱朱博客</div>
+    </div>
+    <nav class="nav">
+        <a href="/home" class="nav-item">首页</a>
+        <a href="" class="nav-item">简介</a>
+        <a href="/culture" class="nav-item">企业文化</a>
+        <a href="#" class="nav-item">新闻</a>
+        <a href="/travel_image" class="nav-item">旅养</a>
+        <a href="#" class="nav-item">产品介绍</a>
+        <a href="/upload_image" class="nav-item">图片</a>
+    </nav>
+
+    <div class="search-bar">
+        <input type="text" id="search" class="search-input" placeholder="搜索">
+    </div>
+    <div class="login" style="color:white;margin-left:10px">
+        {% if username %}
+            <span>欢迎：<a href="/user_center">{{ username }}</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span><a style="text-decoration: none;color:inherit;" href="/logout">退出</a></span>
+        {% else %}
+            <span><a style="text-decoration: none;color:inherit;margin-left: 86px;" href="/login">登录</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span><a style="text-decoration: none;color:inherit;" href="/register">注册</a></span>
+        {% endif%}
+    </div>
+</div>
+    <div class="images-section">
+        {% for image in image %}
+        <div class="image-wrap">
+            <a href="/image_list/{{ image.id }}">{{ image.title }}</a>
+            <img src="{{ image.image.url }}" alt="{{ image.title }}">
+{#            <small>{{ image.uploaded_at }}</small>#}
+        <div class="image-meta">{{ image.publish_time }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
