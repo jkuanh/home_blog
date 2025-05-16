@@ -39,12 +39,12 @@ body{
     writing-mode: vertical-lr;
     text-align: center;
     /*border: 1px solid black;*/
-    margin: auto;
+    margin: 60px 45px;
 }
 .Culture-wrap-tit>h1{
     position: relative;
     /*font-size: 0px;*/
-    font-family: 方正舒体;
+    font-family: 方正舒体, serif;
     color: brown;
     font-size: 58px;
 }
@@ -57,11 +57,11 @@ body{
 .Culture-box{
     width: 1200px;
     height: 100%;
-    /*border: 1px solid red;*/
+    margin-left: -90px;
     display: flex;
     position: relative;
     /*line-height: 10px;*/
-    margin-top: 57px;
+    margin-top: 80px;
 }
 .Culture-box-brief{
     width: 580px;
@@ -78,8 +78,8 @@ body{
 }
 .Culture-box-brief>p{
     text-indent: 2em;
-    font-family: 楷体;
-    font-size: 20px;
+    font-family: 楷体, serif;
+    font-size: 18px;
 }
 .Culture-box-pin{
     position: relative;
@@ -137,25 +137,25 @@ body{
 .Culture-idea-brief>h2{
     font-size: 35px;
     color: brown;
-    font-family: 方正舒体;
+    font-family: 方正舒体, serif;
 }
 .Culture-idea-box>ul>li>h4{
     text-align: center;
     font-size: 25px;
     width: 180px;
     height: 30px;
-    font-family: 楷体;
+    font-family: 楷体, serif;
     /*border: 1px solid black;*/
     /*text-indent: 4em;*/
     background-color: gold;
-    margin-top: 15px;
+    margin-top: 10px;
 }
 .Culture-idea-box>ul>li>p{
     text-indent: 2em;
     width: 318px;
     height: 48px;
     /*border: 1px solid black;*/
-    margin-top: 10px;
+    margin-top: 3px;
 }
 Culture-idea-box{
     line-height: 0px;
