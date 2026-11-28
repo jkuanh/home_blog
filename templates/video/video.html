@@ -1,34 +1,43 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="zh-cn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="{% static 'css/video.css' %}">
-    <link rel="icon" href="../media/favicon.ico">
-    <title>{{ video.title }}</title>
-</head>
-<body>
-<div class="video-container">
-    <h2>{{ video.title }}</h2>
-    <!-- 视频播放器 -->
-    <video controls autoplay muted loop width="80%">
-        <source src="{{ video.video_file.url }}" type="video/mp4">
-        您的浏览器不支持视频标签
-    </video>
-    <div class="description">
-    {{ video.description | safe}}
-    <div class="meta">
-        <span>{{ video.uploaded_at }}</span>
-    </div>
-    </div>
-    <div class="back-button">
-        <a href="#" onclick="history.back()">返回</a>
-    </div>
+
+{% block title %}{{ video.title }}{% endblock %}
+
+{% block content %}
+<div class="container layout layout--detail">
+  <div class="content-col">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{% url 'home:index' %}">首页</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ video.title }}</span>
+    </nav>
+
+    <article class="article">
+      <header class="article-head">
+        <span class="chip">VIDEO</span>
+        <h1 class="article-title">{{ video.title }}</h1>
+        <div class="meta article-meta">
+          <span>{{ video.uploaded_at|date:"Y-m-d" }}</span>
+        </div>
+      </header>
+
+      <figure class="article-cover video-cover">
+        <video controls autoplay muted loop playsinline>
+          <source src="{{ video.video_file.url }}" type="video/mp4">
+          您的浏览器不支持视频标签
+        </video>
+      </figure>
+
+      {% if video.description %}
+      <div class="article-body">{{ video.description|safe }}</div>
+      {% endif %}
+
+      <footer class="article-foot">
+        <div class="article-actions">
+          <a class="btn btn-ghost" href="javascript:history.back()">返回上一页</a>
+        </div>
+      </footer>
+    </article>
+  </div>
 </div>
-
-
-</body>
-</html>
+{% endblock %}

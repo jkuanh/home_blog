@@ -1,0 +1,11 @@
+# 与本地开发/服务器实际运行版本保持一致（Python 3.11+）
+Django==5.2.19
+# 富文本后台组件
+django-wangeditor==2.0.0
+django-js-asset>=3.1.2
+# 图片处理（ImageField 依赖）
+Pillow>=10.3.0
+# MySQL 驱动：项目在 my_select/__init__.py 里用 pymysql 兼容层，无需编译 mysqlclient
+PyMySQL>=1.1.1
+# 线上 WSGI 服务
+gunicorn>=23.0.0

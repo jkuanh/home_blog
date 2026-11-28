@@ -1,151 +1,279 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
 {% load static %}
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>用户中心</title>
-    <link rel="icon" href="../media/log/favicon.ico">
-    <link rel="stylesheet" href="{% static 'css/user_center.css'%}">
-    <link href="https://unpkg.com/@wangeditor/editor@latest/dist/css/style.css" rel="stylesheet"/>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <style>
-        #editor—wrapper {
-            border: 1px solid #ccc;
-            z-index: 100; /* 按需定义 */
-        }
 
-        #toolbar-container {
-            border-bottom: 1px solid #ccc;
-        }
+{% block title %}用户中心 · {{ title }}{% endblock %}
 
-        #editor-container {
-            height: 500px;
-        }
+{% block content %}
+<div class="container layout layout--detail">
+  <div class="content-col">
 
-    </style>
-</head>
-<body>
-<div class="container">
-    <h1>欢迎来到用户中心</h1>
-
-    <!-- 用户信息面板 -->
-    <section class="dashboard">
-        <h2>数据面板</h2>
-        <div class="stats">
-            <div class="stat">
-                <h3>总文章数</h3>
-                <p id="total-articles">{{ article_count }}</p>
-            </div>
-            <div class="stat">
-                <h3>总阅读量</h3>
-                <p id="total-views">{{ total_views }}</p>
-            </div>
+    <section class="profile-card">
+      <div class="profile-avatar" aria-hidden="true">{{ site_user.username|slice:":1" }}</div>
+      <div class="profile-info">
+        <h1>{{ site_user.username }}</h1>
+        <div class="profile-meta">
+          <span>总文章数：{{ article_count }}</span>
+          <span>总阅读量：{{ total_views }}</span>
         </div>
-        <h3>最近发布的文章</h3>
-        <ul id="recent-posts">
-            <!-- 最近发布的文章列表 -->
-        </ul>
+        <div class="stats-grid" style="margin-top:14px; max-width:260px">
+          <div><strong>{{ article_count }}</strong><span>篇文章</span></div>
+          <div><strong>{{ total_views }}</strong><span>次阅读</span></div>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-ghost" href="{% url 'home:index' %}">回到首页</a>
+          <a class="btn btn-ghost" href="{% url 'home:password_change' %}">修改密码</a>
+          <form action="{% url 'home:logout' %}" method="post">
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">退出登录</button>
+          </form>
+        </div>
+      </div>
     </section>
 
-    <!-- 添加文章表单 -->
-    <section class="add-article">
-        <h2>添加新文章</h2>
-        <form id="my_form"  id="article-form">
-            <label for="title">标题:</label>
-            <input type="text" id="title" name="title" required>
+    <section class="section">
+      <header class="section-head">
+        <div class="section-title">
+          <span class="eyebrow">EDITOR</span>
+          <h2 id="editor-title">发布文章</h2>
+        </div>
+      </header>
 
-            <label for="description">摘要:</label>
-            <textarea id="description" name="description" rows="5" required></textarea>
-            <label >文章内容:</label>
-            <div id="editor—wrapper">
-                <div id="toolbar-container"><!-- 工具栏 --></div>
-                <div id="editor-container"><!-- 编辑器 --></div>
+      <div class="widget">
+        <form id="my_form" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="field">
+            <label for="title">标题</label>
+            <input class="field-input" type="text" id="title" name="title" required>
+          </div>
+
+          <div class="field">
+            <label for="summary">摘要</label>
+            <textarea class="field-input" id="summary" name="summary" rows="3" placeholder="一两句话概括，列表卡片会用到"></textarea>
+          </div>
+
+          <div class="field">
+            <label>封面图 <span class="required-mark">*</span></label>
+            <div class="cover-box" id="cover-box">
+              <label class="cover-pick" for="cover">选择图片</label>
+              <input type="file" id="cover" name="cover" accept="image/*" hidden>
+              <span class="cover-name" id="cover-name">未选择文件</span>
+              <img id="cover-preview" src="" alt="" hidden>
             </div>
+          </div>
 
-            <button type="submit">发布文章</button>
+          <div class="field">
+            <label for="content">正文</label>
+            <div class="editor-bar">
+              <button type="button" class="mini-btn" id="btn-insert-img">插入图片</button>
+              <input type="file" id="inline-image" accept="image/*" hidden>
+            </div>
+            <textarea class="field-input" id="content" name="content" rows="16" placeholder="在这里写正文……"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="category">栏目 <span class="field-hint">可不选</span></label>
+            <select class="field-input" id="category" name="category">
+              <option value="">未选择</option>
+              {% for c in categories %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field">
+            <label>标签 <span class="required-mark">*</span></label>
+            <div class="uc-tag-select" id="tag-select">
+              {% for t in tags %}
+              <label class="tag-pill">
+                <input type="radio" name="tags" value="{{ t.name }}" required>
+                <span>{{ t.name }}</span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">发布文章</button>
+            <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>取消编辑</button>
+          </div>
+          <input type="hidden" id="a_id" name="a_id" value="">
         </form>
+      </div>
     </section>
 
-    <!-- 文章列表 -->
-    <section class="articles">
-        <h2>所有文章</h2>
-        <ul id="articles-list">
-            <!-- 文章列表 -->
-            {% for article in articles %}
-            <li><a href="/detail/{{article.id}}">{{article.title}}</a></li>
-            {% endfor %}
-        </ul>
+    <section class="section">
+      <header class="section-head">
+        <div class="section-title">
+          <span class="eyebrow">MY POSTS</span>
+          <h2>所有文章</h2>
+        </div>
+      </header>
+
+      <div class="list-rows">
+        {% for article in articles %}
+        <article class="post-row post-row--plain">
+          <div class="row-body">
+            <div class="row-top">
+              {% if article.category %}<a class="chip" href="{{ article.category.get_absolute_url }}">{{ article.category }}</a>{% endif %}
+              <span class="row-date">{{ article.created_at|date:"Y-m-d" }}</span>
+            </div>
+            <h2 class="row-title"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2>
+            <div class="meta meta--card">
+              <span>{{ article.views }} 次阅读</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost btn-sm edit-btn" data-id="{{ article.id }}">编辑</button>
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+          <h3>你还没有写过文章</h3>
+          <p>在上面的编辑器里发布第一篇。</p>
+        </div>
+        {% endfor %}
+      </div>
     </section>
+
+  </div>
 </div>
-<script src="https://unpkg.com/@wangeditor/editor@latest/dist/index.js"></script>
+{% endblock %}
+
+{% block extra_js %}
 <script>
-    const {createEditor, createToolbar} = window.wangEditor
+(function () {
+    var form = document.getElementById('my_form');
+    var contentBox = document.getElementById('content');
+    var aIdField = document.getElementById('a_id');
+    var titleH = document.getElementById('editor-title');
+    var submitBtn = document.getElementById('submit-btn');
+    var cancelBtn = document.getElementById('cancel-edit');
+    var csrf = form.querySelector('[name=csrfmiddlewaretoken]').value;
 
-    let html = ""
-    const editorConfig = {
-        placeholder: 'Type here...',
-        onChange(editor) {
-            html = editor.getHtml()
+    var coverInput = document.getElementById('cover');
+    var coverPreview = document.getElementById('cover-preview');
+    var coverName = document.getElementById('cover-name');
+    var coverBox = document.getElementById('cover-box');
+    var existingCover = '';
+    coverInput.addEventListener('change', function () {
+        coverBox.classList.remove('missing');
+        var f = coverInput.files[0];
+        if (!f) { coverName.textContent = '未选择文件'; coverPreview.hidden = true; return; }
+        coverName.textContent = f.name;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            coverPreview.src = e.target.result;
+            coverPreview.hidden = false;
+        };
+        reader.readAsDataURL(f);
+    });
 
-        },
+    document.getElementById('btn-insert-img').addEventListener('click', function () {
+        document.getElementById('inline-image').click();
+    });
+    document.getElementById('inline-image').addEventListener('change', function () {
+        var input = this;
+        if (!input.files.length) return;
+        var fd = new FormData();
+        fd.append('image', input.files[0]);
+        fd.append('csrfmiddlewaretoken', csrf);
+        fetch('/upload_editor_image/', { method: 'POST', body: fd, headers: { 'X-CSRFToken': csrf } })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res.code !== 0) { alert(res.msg); return; }
+                var tag = '<img src="' + res.url + '" alt="">';
+                var pos = contentBox.selectionStart || contentBox.value.length;
+                var before = contentBox.value.slice(0, pos);
+                var after = contentBox.value.slice(pos);
+                var mid = (before && !/\n$/.test(before) ? '\n' : '') + tag + '\n';
+                contentBox.value = before + mid + after;
+                contentBox.focus();
+                contentBox.selectionStart = contentBox.selectionEnd = before.length + mid.length;
+            })
+            .catch(function () { alert('图片上传失败，请重试'); })
+            .finally(function () { input.value = ''; });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!coverInput.files.length && !existingCover) {
+            alert('请选择一张封面图');
+            coverBox.classList.add('missing');
+            coverBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        if (!form.querySelector('input[name=tags]:checked')) {
+            alert('请选择一个标签');
+            return;
+        }
+        var url = aIdField.value ? '/update_article/' : '/submit_article/';
+        var fd = new FormData(form);
+        submitBtn.disabled = true;
+        fetch(url, { method: 'POST', body: fd, headers: { 'X-CSRFToken': csrf } })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                alert(res.msg);
+                if (res.code === 0) location.reload();
+            })
+            .catch(function () { alert('提交失败，请重试'); })
+            .finally(function () { submitBtn.disabled = false; });
+    });
+
+    function fillForm(data) {
+        document.getElementById('title').value = data.title || '';
+        document.getElementById('summary').value = data.summary || '';
+        contentBox.value = data.content || '';
+        aIdField.value = data.id;
+        titleH.textContent = '修改文章';
+        submitBtn.textContent = '保存修改';
+        cancelBtn.hidden = false;
+
+        var ids = (data.tags || []).map(String);
+        document.querySelectorAll('#tag-select input[name=tags]').forEach(function (r) {
+            r.checked = ids.indexOf(r.value) !== -1;
+        });
+        document.getElementById('category').value = String(data.category || '');
+
+        coverBox.classList.remove('missing');
+        if (data.cover) {
+            existingCover = data.cover;
+            coverPreview.src = data.cover;
+            coverPreview.hidden = false;
+            coverName.textContent = '已有封面（重新选择可替换）';
+        } else {
+            existingCover = '';
+            coverPreview.hidden = true;
+            coverName.textContent = '这篇文章还没有封面图，请选择一张';
+        }
+        document.getElementById('editor-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    const editor = createEditor({
-        selector: '#editor-container',
-        html: '<p><br></p>',
-        config: editorConfig,
-        mode: 'default', // or 'simple'
-    })
+    document.querySelectorAll('.edit-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            fetch('/article_data/' + id, { headers: { 'X-Requested-With': 'fetch' } })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res.code !== 0) { alert(res.msg); return; }
+                    fillForm(res);
+                })
+                .catch(function () { alert('加载文章失败'); });
+        });
+    });
 
-    const toolbarConfig = {}
-
-    const toolbar = createToolbar({
-        editor,
-        selector: '#toolbar-container',
-        config: toolbarConfig,
-        mode: 'default', // or 'simple'
-    })
-
-
-    $(document).ready(function(){
-
-        $("#my_form").on("submit", function(event){
-            event.preventDefault();  // 阻止默认提交
-
-            // 获取表单数据
-            let title = $("#title").val()  // 获取标题
-            let description = $("#description").val()  // 获取摘要
-
-            $.ajax({
-                url: "/submit_article",
-                type: "POST",
-                data: {
-                    title: title,
-                    description: description,
-                    content:html
-                },
-                success: function(response){
-                    if (response.code == 0){
-                        alert(response.msg)
-                        let a_id  = response.a_id
-                        // 更新页面
-                        let li = "<li><a href='/detail/"+ a_id +"'>" + title + "</a></li>"
-                        $("#articles-list").append(li)
-
-                    } else{
-                        alert(response.msg)
-                    }
-                },
-                error:function(){
-                    alert("提交失败，请重试!")
-                }
-            })
-        })
-
-    })
-
+    cancelBtn.addEventListener('click', function () {
+        aIdField.value = '';
+        form.reset();
+        contentBox.value = '';
+        existingCover = '';
+        coverBox.classList.remove('missing');
+        coverPreview.hidden = true;
+        coverName.textContent = '未选择文件';
+        titleH.textContent = '发布文章';
+        submitBtn.textContent = '发布文章';
+        cancelBtn.hidden = true;
+    });
+})();
 </script>
-</body>
-</html>
+{% endblock %}

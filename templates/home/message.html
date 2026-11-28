@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ message_title }} · {{ title }}{% endblock %}
+{% block description %}给博主留言：想说的话、建议，或者只是打个招呼。{% endblock %}
+
+{% block content %}
+<div class="container layout layout--detail">
+  {% include 'home/_sidebar_left.html' %}
+
+  <div class="content-col">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{% url 'home:index' %}">首页</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ message_title }}</span>
+    </nav>
+
+    <section class="message-board">
+      <header class="section-head">
+        <div class="section-title">
+          <span class="eyebrow">MESSAGES</span>
+          <h2>{{ message_title }}</h2>
+          <p class="section-sub">{% if site_authed %}共 {{ total }} 条留言，只有你自己能看到{% else %}留言和回复仅本人可见，登录后查看{% endif %}</p>
+        </div>
+      </header>
+
+      {% if site_authed %}
+        <form class="message-form" method="post" action="{% url 'home:message' %}">
+          {% csrf_token %}
+          {% if form_error %}<div class="form-alert" role="alert">{{ form_error }}</div>{% endif %}
+
+          <div class="field">
+            <label for="msgContent">以 <strong>{{ site_user.username }}</strong> 的身份留言</label>
+            <textarea class="field-input message-form__textarea{% if errors.content %} has-error{% endif %}"
+                      id="msgContent" name="content" maxlength="1000" rows="5" required
+                      placeholder="{{ message_placeholder|default:'写下想说的话…' }}">{{ form.content }}</textarea>
+            {% if errors.content %}<span class="field-error">{{ errors.content }}</span>{% endif %}
+          </div>
+
+          <div class="message-form__hp" aria-hidden="true">
+            <label for="msgWebsite">网址</label>
+            <input id="msgWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="message-form__foot">
+            <button class="btn btn-primary" type="submit">提交留言</button>
+            <span class="field-hint">文明发言，请勿刷屏或发布广告。</span>
+          </div>
+        </form>
+      {% else %}
+        <div class="message-login-hint" role="note">
+          <div>
+            <h3>登录后才能留言</h3>
+            <p>留言和站长的回复只有你自己能看到。还没有账号？<a href="{% url 'home:register' %}">注册一个</a>。</p>
+          </div>
+          <a class="btn btn-primary" href="{{ login_url }}">去登录</a>
+        </div>
+      {% endif %}
+
+      {% if site_authed %}
+      <ul class="message-list">
+        {% for item in page_obj %}
+          <li class="message-item">
+            <span class="message-avatar" aria-hidden="true">{{ item.nickname|slice:":0" }}</span>
+            <div class="message-body">
+              <div class="message-head">
+                <strong>{{ item.nickname }}</strong>
+                <time datetime="{{ item.created_time|date:'c' }}">{{ item.created_time|date:"Y-m-d H:i" }}</time>
+              </div>
+              <p class="message-content">{{ item.content|linebreaksbr }}</p>
+              {% if item.reply %}
+                <div class="message-reply"><span>站长回复：</span>{{ item.reply|linebreaksbr }}</div>
+              {% endif %}
+            </div>
+          </li>
+        {% empty %}
+          <li class="empty-state message-empty">
+            <h3>你还没有留过言</h3>
+            <p>在上面写下第一条，站长回复后会显示在这里。</p>
+          </li>
+        {% endfor %}
+      </ul>
+
+      {% include 'home/_pagination.html' %}
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

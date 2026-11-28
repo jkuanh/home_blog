@@ -1,29 +1,38 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../media/log//favicon.ico">
-    <link rel="stylesheet" href="{% static 'css/Reset.css' %}">
-    <link rel="stylesheet" href="{% static 'css/image.css' %}">
-    <title>{{ image.title }}</title>
-</head>
-<body>
-    <div class="container">
-        <h1 id="imageTitle">{{ image.title }}</h1>
-        <div class="meta">
-            <span>{{ image.publish_time }}</span>
-            <span>阅读：{{ image.views }}</span>
+
+{% block title %}{{ image.title }}{% endblock %}
+
+{% block content %}
+<div class="container layout layout--detail">
+  <div class="content-col">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{% url 'home:index' %}">首页</a>
+      <span>/</span>
+      <a href="{% url 'home:gallery' %}">图片</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ image.title }}</span>
+    </nav>
+
+    <article class="article">
+      <header class="article-head">
+        <span class="chip">PHOTO</span>
+        <h1 class="article-title">{{ image.title }}</h1>
+        <div class="meta article-meta">
+          <span>{{ image.created_at|date:"Y-m-d" }}</span>
         </div>
-        <!-- 封面图片 -->
-        <div class="travel-image">
-            <img src="{{ image.image.url}}" alt="{{image.title}}">
+      </header>
+
+      <figure class="article-cover">
+        <img src="{{ image.image_url }}" alt="{{ image.title }}">
+      </figure>
+
+      <footer class="article-foot">
+        <div class="article-actions">
+          <a class="btn btn-ghost" href="{% url 'home:gallery' %}">返回图片列表</a>
         </div>
-        <!-- 返回按钮 -->
-        <div class="back-button">
-            <a href="#" onclick="history.back()">返回</a>
-        </div>
-    </div>
-</body>
-</html>
+      </footer>
+    </article>
+  </div>
+</div>
+{% endblock %}

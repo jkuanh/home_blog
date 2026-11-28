@@ -1,53 +1,40 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="{% static 'css/travel_image.css'%}">
-    <link rel="stylesheet" href="{% static 'css/Reset.css' %}">
-    <link rel="stylesheet" href="{% static 'css/indexs.css' %}">
-    <link rel="icon" href="../media/log/favicon.ico">
-    <title>{{ title }}</title>
-</head>
-<body>
-<div class="banner">
-    <div class="logo">
-        <div class="logo-icon">ZBK</div>
-        <div class="logo-text">朱朱博客</div>
-    </div>
-    <nav class="nav">
-        <a href="/index" class="nav-item">首页</a>
-        <a href="" class="nav-item">简介</a>
-        <a href="/culture" class="nav-item">企业文化</a>
-        <a href="#" class="nav-item">新闻</a>
-        <a href="/travel_image" class="nav-item">旅养</a>
-        <a href="#" class="nav-item">产品介绍</a>
-        <a href="/upload_image" class="nav-item">图片</a>
-    </nav>
 
-    <div class="search-bar">
-        <input type="text" id="search" class="search-input" placeholder="搜索">
-    </div>
-    <div class="login" style="color:white;margin-left:10px">
-        {% if username %}
-            <span>欢迎：<a href="/user_center">{{ username }}</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
-            <span><a style="text-decoration: none;color:inherit;" href="/logout">退出</a></span>
-        {% else %}
-            <span><a style="text-decoration: none;color:inherit;margin-left: 86px;" href="/login">登录</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
-            <span><a style="text-decoration: none;color:inherit;" href="/register">注册</a></span>
-        {% endif%}
-    </div>
-</div>
-<div class="travel">
-    <div class="travel-section">
-        {% for travel in travel %}
-        <div class="travel-wrap" style="display: inline-block;">
-            <a href="/traveled/{{ travel.id }}" class="travel-title">{{ travel.title }}</a>
-            <img src="{{ travel.image.url }}" alt="">
-            <div class="travel-meta">{{ travel.publish_time }}</div>
-        </div>
+{% block title %}旅养 · {{ title }}{% endblock %}
+
+{% block content %}
+<div class="container layout">
+  <div class="content-col">
+    <section class="page-banner page-banner--gallery">
+      <span class="eyebrow">TRAVEL</span>
+      <h1>旅养</h1>
+      <p>一些走过的地方、记下的感受，点开可以看详情。</p>
+      <div class="banner-meta">共 {{ travel|length }} 条记录</div>
+    </section>
+
+    <section class="section">
+      {% if travel %}
+      <div class="gallery-grid">
+        {% for t in travel %}
+        <figure class="photo">
+          <a href="{% url 'home:travel' t.id %}">
+            <img src="{{ t.image.url }}" alt="{{ t.title }}" loading="lazy">
+          </a>
+          <figcaption>
+            <strong><a href="{% url 'home:travel' t.id %}">{{ t.title }}</a></strong>
+            <span>{{ t.description|striptags|truncatechars:60 }}</span>
+          </figcaption>
+        </figure>
         {% endfor %}
-    </div>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <h3>旅养还没有内容</h3>
+        <p>在后台「旅养」里新增一条试试。</p>
+      </div>
+      {% endif %}
+    </section>
+  </div>
 </div>
-</body>
-</html>
+{% endblock %}

@@ -1,41 +1,43 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="zh-cn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="{% static 'css/travel.css' %}">
-    <link rel="stylesheet" href="{% static 'css/Reset.css' %}">
-    <link rel="stylesheet" href="{% static 'css/indexs.css' %}">
-    <link rel="icon" href="../media/log/favicon.ico">
-    <title>{{travel.title}}</title>
-</head>
-<body>
-        <div class="travel">
-        <!-- 头部区域 -->
-        <header class="header">
-            <h1 class="title glow">{{travel.title}}</h1>
-            <div class="meta">
-                <span>{{ travel.publish_time }}</span>
-                <span>阅读：{{ travel.views }}</span>
-            </div>
-        </header>
 
-        <!-- 封面图片 -->
-        <div class="travel-image">
-            <img src="{{ travel.image.url}}" alt="{{travel.title}}">
-        </div>
-        <!-- 文章内容 -->
-        <main class="description">
-            {{travel.description | safe }}
-        </main>
+{% block title %}{{ travel.title }}{% endblock %}
 
-        <!-- 返回按钮 -->
-        <div class="back-button">
-            <a href="#" onclick="history.back()">返回</a>
+{% block content %}
+<div class="container layout layout--detail">
+  <div class="content-col">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{% url 'home:index' %}">首页</a>
+      <span>/</span>
+      <a href="{% url 'home:travel_list' %}">旅养</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ travel.title }}</span>
+    </nav>
+
+    <article class="article">
+      <header class="article-head">
+        <span class="chip">TRAVEL</span>
+        <h1 class="article-title">{{ travel.title }}</h1>
+        <div class="meta article-meta">
+          <span>{{ travel.publish_time|date:"Y-m-d" }}</span>
+          <span>{{ travel.views }} 次阅读</span>
         </div>
-    </div>
-</body>
-</html>
+      </header>
+
+      {% if travel.image %}
+      <figure class="article-cover">
+        <img src="{{ travel.image.url }}" alt="{{ travel.title }}">
+      </figure>
+      {% endif %}
+
+      <div class="article-body">{{ travel.description|safe }}</div>
+
+      <footer class="article-foot">
+        <div class="article-actions">
+          <a class="btn btn-ghost" href="{% url 'home:travel_list' %}">返回旅养列表</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</div>
+{% endblock %}

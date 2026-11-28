@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}商城 · {{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="page-banner page-banner--gallery">
+      <span class="eyebrow">SHOP</span>
+      <h1>商城</h1>
+      <p>这里放作品、周边与小物件，点开可以查看详情。</p>
+      <div class="banner-meta">共 {{ products|length }} 件商品</div>
+    </section>
+
+    <div class="shop-grid">
+      {% for p in products %}
+      <a class="shop-card" href="{% url 'home:product_detail' p.id %}">
+        <div class="shop-media">
+          {% if p.image %}
+          <img src="{{ p.image.url }}" alt="{{ p.name }}" loading="lazy">
+          {% else %}
+          <img src="{% static 'img/cover-1.svg' %}" alt="{{ p.name }}" loading="lazy">
+          {% endif %}
+        </div>
+        <div class="shop-body">
+          <h3 class="shop-name">{{ p.name }}</h3>
+          {% if p.intro %}<p class="shop-desc">{{ p.intro|striptags|truncatechars:56 }}</p>{% endif %}
+          <div class="shop-price">
+            <span class="shop-price__symbol">¥</span><span class="shop-price__num">{{ p.price|floatformat:2 }}</span>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state">
+        <h3>商城还没有商品</h3>
+        <p>在后台「商城商品」里新增一件试试。</p>
+      </div>
+      {% endfor %}
+    </div>
+</div>
+{% endblock %}

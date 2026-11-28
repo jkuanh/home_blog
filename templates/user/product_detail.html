@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} · {{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="pd-layout">
+    <div class="pd-media">
+      <div class="pd-main" id="pdMain">
+        <img class="pd-main-img" id="pdMainImg"
+             src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'img/cover-1.svg' %}{% endif %}"
+             alt="{{ product.name }}">
+        <span class="pd-zoom-badge" aria-hidden="true">放大查看</span>
+      </div>
+
+      {% if detail_images %}
+      <div class="pd-thumbs">
+        {% for img in detail_images %}
+        <button type="button" class="pd-thumb" data-src="{{ img.image.url }}"
+                aria-label="查看详情图 {{ forloop.counter }}">
+          <img src="{{ img.image.url }}" alt="{{ product.name }} 详情图 {{ forloop.counter }}" loading="lazy">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="pd-info">
+      <span class="eyebrow">PRODUCT</span>
+      <h1 class="pd-title">{{ product.name }}</h1>
+      <div class="pd-price">
+        <span class="pd-price__symbol">¥</span><span class="pd-price__num">{{ product.price|floatformat:2 }}</span>
+      </div>
+      <hr class="pd-divider">
+      {% if product.intro %}<p class="pd-desc">{{ product.intro|linebreaks }}</p>{% endif %}
+      <div class="pd-actions">
+        <a class="btn btn-ghost" href="{% url 'home:shop' %}">← 返回商城</a>
+        <button class="btn btn-primary" type="button" data-copy-link>复制商品链接</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var main = document.getElementById('pdMain');
+    var mainImg = document.getElementById('pdMainImg');
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.pd-thumb'));
+
+    // 缩略图切换主图
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+            thumbs.forEach(function (t) { t.classList.remove('is-active'); });
+            thumb.classList.add('is-active');
+            mainImg.src = thumb.getAttribute('data-src');
+        });
+    });
+
+    // 放大镜：鼠标在主图上移动时，按光标位置放大
+    if (main && mainImg) {
+        main.addEventListener('mousemove', function (e) {
+            var r = main.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width;
+            var y = (e.clientY - r.top) / r.height;
+            mainImg.style.transformOrigin = (x * 100) + '% ' + (y * 100) + '%';
+            mainImg.classList.add('is-zoom');
+        });
+        main.addEventListener('mouseleave', function () {
+            mainImg.classList.remove('is-zoom');
+        });
+    }
+
+    // 复制商品链接
+    var copyBtn = document.querySelector('[data-copy-link]');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+            var url = location.href;
+            var done = function () { alert('链接已复制'); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done, done);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = url; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta); done();
+            }
+        });
+    }
+})();
+</script>
+{% endblock %}
